@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AI Studio PG · Cookie 同步",
+  "version": "2.1.0",
+  "description": "仿照 Cookie-Editor 仅读取 Google AI Studio (PG) 的登录 Cookie，并无感知同步到本机号池网关（仅更新号池已有账号）。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+zHP0tHwgRUT2uwF66s8wl8xpukrInLgWMFfXcKpLI8JDWQ7syi2Xczb+j6a92sJG7RBrZ1l2h7o1YCY0qPPL501R5joS/NPPW9iYQJqks08QWUkJEnfp0Kywrx2Aaytt9YDZGOuxSc+9yr/82EiW3lpUoV2PcNxZbwPdxyGvHeU8LgEYYbLo6BVicv/UPUl+GG0Q/dnKN19eqakpMylyz8fNaODWUxHuAoZHtSgl6Wywdqv5ebLbFA+0JEmtnGG98C8BPx9tJ62+86oQxy8BTidcivqqPCDvjGOlACiquvi2bPWk3VtwyjUvAeL3EmFc9Dbb4ldvK3OMPzzm/cEwIDAQAB",
+  "permissions": [
+    "cookies",
+    "alarms",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.google.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "AI Studio PG Cookie 同步",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
