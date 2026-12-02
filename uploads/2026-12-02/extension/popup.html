@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Studio PG · Cookie 同步</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+    }
+    .header {
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    .content {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .ok { background: #dcfce7; color: #166534; }
+    .warn { background: #fef3c7; color: #92400e; }
+    .off { background: #f1f5f9; color: #475569; }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #0d9488;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .muted { color: #64748b; font-size: 11px; line-height: 1.5; }
+    label { display: block; font-size: 11px; color: #475569; margin-bottom: 3px; }
+    input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .actions-link {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    a { color: #0d9488; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AI Studio PG · Cookie 同步</h1>
+    <p>仅采集 aistudio.google.com · 只更新号池已有账号</p>
+  </div>
+  <div class="content">
+    <div class="card">
+      <div class="row">
+        <span>当前浏览器实例</span>
+        <span id="instanceBadge" class="badge off">-</span>
+      </div>
+      <div class="row">
+        <span>本机网关状态</span>
+        <span id="gwBadge" class="badge off">检测中...</span>
+      </div>
+      <div class="row">
+        <span>Google PG 登录</span>
+        <span id="loginBadge" class="badge off">检测中...</span>
+      </div>
+      <div class="muted" id="statusMsg" style="margin-top: 6px;">正在读取同步状态...</div>
+    </div>
+
+    <div class="btn-row">
+      <button id="syncBtn" class="btn-primary" type="button">同步已有号池</button>
+      <button id="refreshBtn" class="btn-secondary" type="button">无感知刷新 PG</button>
+    </div>
+    <button id="importAllBtn" class="btn-secondary" type="button" style="width:100%;">一键导入当前浏览器全部 PG Cookie</button>
+
+    <div class="card">
+      <label for="browserLabelInput">浏览器显示名称（多配置分号用）</label>
+      <input id="browserLabelInput" type="text" placeholder="如：Edge 配置2 / Chrome 工作号" />
+      <label for="baseUrlInput">本机网关地址</label>
+      <input id="baseUrlInput" type="text" placeholder="http://127.0.0.1:8080" />
+      <label for="pwdInput">管理密码（未设置可留空）</label>
+      <input id="pwdInput" type="password" placeholder="可选 AISTUDIO_WEB_PASSWORD" />
+      <button id="saveBtn" class="btn-secondary" type="button" style="width:100%;">保存设置并测试连接</button>
+    </div>
+
+    <div class="actions-link">
+      <a id="openPgLink" href="https://aistudio.google.com/prompts/new_chat" target="_blank">打开 Google PG</a>
+      <a id="openPanelLink" href="http://127.0.0.1:8080/" target="_blank">打开 Web 控制台</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
