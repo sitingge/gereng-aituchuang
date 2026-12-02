@@ -1,3 +1,0 @@
-[console_scripts]
-aistudio-api = aistudio_api.main:main
-aistudio-api-server = aistudio_api.api.app:main
